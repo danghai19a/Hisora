@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Tập Ma Trận - TomTatMAE</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 5px;
+            margin: 20px 0;
+        }
+        .matrix-grid-2x2 {
+            grid-template-columns: repeat(2, 80px);
+        }
+        .matrix-cell {
+            width: 80px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            box-sizing: border-box;
+            background: white;
+        }
+        input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus {
+            background-color: #e3f2fd;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 5px;
+            min-height: 50px;
+            font-weight: bold;
+        }
+        .example {
+            background: #fffde7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #fbc02d;
+        }
+        .theory {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+        .matrix-display {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f1f8e9;
+            border-radius: 5px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #f1f1f1;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background: #3498db;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .exercise-container {
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .matrix-grid {
+                grid-template-columns: repeat(3, 60px);
+            }
+            .matrix-grid-2x2 {
+                grid-template-columns: repeat(2, 60px);
+            }
+            .matrix-cell {
+                width: 60px;
+                height: 35px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Luyện Tập Ma Trận</h1>
+        <p style="text-align: center; font-style: italic; color: #7f8c8d;">Dựa trên tài liệu TomTatMAE - Trần Hoà Phú</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'basic')">Cơ Bản</button>
+            <button class="tab" onclick="openTab(event, 'operations')">Phép Toán</button>
+            <button class="tab" onclick="openTab(event, 'inverse')">Ma Trận Nghịch Đảo</button>
+            <button class="tab" onclick="openTab(event, 'determinant')">Định Thức</button>
+            <button class="tab" onclick="openTab(event, 'theory')">Lý Thuyết</button>
+        </div>
+
+        <!-- Tab Basic -->
+        <div id="basic" class="tab-content active">
+            <div class="section">
+                <h2>🔢 Nhập và Hiển Thị Ma Trận</h2>
+                <p>Nhập các phần tử của ma trận 2x2 hoặc 3x3 để luyện tập:</p>
+                
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <div>
+                        <h3>Ma trận 2x2</h3>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="a11" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="a12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="a21" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="a22" value="4"></div>
+                        </div>
+                        <button onclick="displayMatrix2x2()">Hiển thị Ma trận</button>
+                    </div>
+                    
+                    <div>
+                        <h3>Ma trận 3x3</h3>
+                        <div class="matrix-grid">
+                            <div class="matrix-cell"><input type="number" id="b11" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="b12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="b13" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="b21" value="4"></div>
+                            <div class="matrix-cell"><input type="number" id="b22" value="5"></div>
+                            <div class="matrix-cell"><input type="number" id="b23" value="6"></div>
+                            <div class="matrix-cell"><input type="number" id="b31" value="7"></div>
+                            <div class="matrix-cell"><input type="number" id="b32" value="8"></div>
+                            <div class="matrix-cell"><input type="number" id="b33" value="9"></div>
+                        </div>
+                        <button onclick="displayMatrix3x3()">Hiển thị Ma trận</button>
+                    </div>
+                </div>
+                
+                <div class="result" id="matrixDisplay">Ma trận sẽ được hiển thị ở đây...</div>
+            </div>
+        </div>
+
+        <!-- Tab Operations -->
+        <div id="operations" class="tab-content">
+            <div class="section">
+                <h2>➕➖✖️ Phép Toán Ma Trận</h2>
+                
+                <div class="theory">
+                    <h3>💡 Lý thuyết từ tài liệu</h3>
+                    <p><strong>Cộng ma trận:</strong> Hai ma trận cùng kích thước, cộng từng phần tử tương ứng.</p>
+                    <p><strong>Nhân ma trận với số:</strong> Nhân từng phần tử của ma trận với số đó.</p>
+                    <p><strong>Nhân hai ma trận:</strong> Số cột của ma trận thứ nhất phải bằng số hàng của ma trận thứ hai.</p>
+                </div>
+
+                <h3>Phép cộng hai ma trận 2x2</h3>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                    <div>
+                        <h4>Ma trận A</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="add_a11" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="add_a12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="add_a21" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="add_a22" value="4"></div>
+                        </div>
+                    </div>
+                    <div style="align-self: center; font-size: 24px;">+</div>
+                    <div>
+                        <h4>Ma trận B</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="add_b11" value="5"></div>
+                            <div class="matrix-cell"><input type="number" id="add_b12" value="6"></div>
+                            <div class="matrix-cell"><input type="number" id="add_b21" value="7"></div>
+                            <div class="matrix-cell"><input type="number" id="add_b22" value="8"></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="addMatrices()">Tính Tổng</button>
+                <div class="result" id="addResult">Kết quả phép cộng sẽ hiển thị ở đây...</div>
+
+                <h3 style="margin-top: 30px;">Phép nhân ma trận 2x2 với số</h3>
+                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                    <div>
+                        <h4>Ma trận A</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="scalar_a11" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="scalar_a12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="scalar_a21" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="scalar_a22" value="4"></div>
+                        </div>
+                    </div>
+                    <div style="font-size: 24px;">×</div>
+                    <div>
+                        <h4>Số k</h4>
+                        <input type="number" id="scalar_k" value="2" style="width: 80px; padding: 10px; font-size: 16px;">
+                    </div>
+                </div>
+                <button onclick="scalarMultiply()">Tính Tích</button>
+                <div class="result" id="scalarResult">Kết quả phép nhân với số sẽ hiển thị ở đây...</div>
+
+                <h3 style="margin-top: 30px;">Phép nhân hai ma trận 2x2</h3>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                    <div>
+                        <h4>Ma trận A</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="mult_a11" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="mult_a12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="mult_a21" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="mult_a22" value="4"></div>
+                        </div>
+                    </div>
+                    <div style="align-self: center; font-size: 24px;">×</div>
+                    <div>
+                        <h4>Ma trận B</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="mult_b11" value="5"></div>
+                            <div class="matrix-cell"><input type="number" id="mult_b12" value="6"></div>
+                            <div class="matrix-cell"><input type="number" id="mult_b21" value="7"></div>
+                            <div class="matrix-cell"><input type="number" id="mult_b22" value="8"></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="multiplyMatrices()">Tính Tích</button>
+                <div class="result" id="multResult">Kết quả phép nhân ma trận sẽ hiển thị ở đây...</div>
+            </div>
+        </div>
+
+        <!-- Tab Inverse -->
+        <div id="inverse" class="tab-content">
+            <div class="section">
+                <h2>↔️ Ma Trận Nghịch Đảo</h2>
+                
+                <div class="theory">
+                    <h3>💡 Lý thuyết từ tài liệu (trang 11)</h3>
+                    <p>Ma trận vuông A (n × n) có nghịch đảo nếu tồn tại ma trận A⁻¹ sao cho: A · A⁻¹ = A⁻¹ · A = I</p>
+                    <p><strong>Điều kiện:</strong> Ma trận A phải khả nghịch, nghĩa là det(A) ≠ 0.</p>
+                    <p><strong>Công thức cho ma trận cấp 2×2:</strong></p>
+                    <p>Nếu A = [[a, b], [c, d]] thì A⁻¹ = 1/(ad-bc) × [[d, -b], [-c, a]]</p>
+                </div>
+
+                <h3>Tìm ma trận nghịch đảo của ma trận 2x2</h3>
+                <div style="display: flex; justify-content: center; margin: 20px 0;">
+                    <div>
+                        <h4>Ma trận A</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="inv_a11" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="inv_a12" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="inv_a21" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="inv_a22" value="1"></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="findInverse()">Tìm Ma Trận Nghịch Đảo</button>
+                <div class="result" id="inverseResult">Kết quả sẽ hiển thị ở đây...</div>
+
+                <div class="example">
+                    <h3>📌 Ví dụ từ tài liệu</h3>
+                    <p>Cho ma trận A = [[2, 1], [1, 1]]</p>
+                    <p>Ma trận nghịch đảo A⁻¹ = [[1, -1], [-1, 2]]</p>
+                    <button onclick="loadExampleInverse()">Tải ví dụ này</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Determinant -->
+        <div id="determinant" class="tab-content">
+            <div class="section">
+                <h2>📊 Tính Định Thức</h2>
+                
+                <div class="theory">
+                    <h3>💡 Lý thuyết từ tài liệu (trang 13)</h3>
+                    <p><strong>Định thức cấp 2:</strong> Cho ma trận A = [[a, b], [c, d]], det(A) = ad - bc</p>
+                    <p><strong>Định thức cấp 3:</strong> Sử dụng khai triển theo hàng hoặc cột</p>
+                    <p><strong>Tính chất quan trọng:</strong> Ma trận khả nghịch khi và chỉ khi định thức khác 0</p>
+                </div>
+
+                <h3>Tính định thức của ma trận 2x2</h3>
+                <div style="display: flex; justify-content: center; margin: 20px 0;">
+                    <div>
+                        <h4>Ma trận A</h4>
+                        <div class="matrix-grid matrix-grid-2x2">
+                            <div class="matrix-cell"><input type="number" id="det2_a11" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="det2_a12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="det2_a21" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="det2_a22" value="4"></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="calculateDeterminant2x2()">Tính Định Thức</button>
+                <div class="result" id="det2Result">Kết quả sẽ hiển thị ở đây...</div>
+
+                <h3 style="margin-top: 30px;">Tính định thức của ma trận 3x3</h3>
+                <div style="display: flex; justify-content: center; margin: 20px 0;">
+                    <div>
+                        <h4>Ma trận A</h4>
+                        <div class="matrix-grid">
+                            <div class="matrix-cell"><input type="number" id="det3_a11" value="1"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a12" value="2"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a13" value="3"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a21" value="4"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a22" value="5"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a23" value="6"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a31" value="7"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a32" value="8"></div>
+                            <div class="matrix-cell"><input type="number" id="det3_a33" value="9"></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="calculateDeterminant3x3()">Tính Định Thức</button>
+                <div class="result" id="det3Result">Kết quả sẽ hiển thị ở đây...</div>
+
+                <div class="example">
+                    <h3>📌 Ví dụ từ tài liệu</h3>
+                    <p>Cho ma trận A = [[3, 2], [1, 4]], det(A) = (3)(4) - (2)(1) = 12 - 2 = 10</p>
+                    <button onclick="loadExampleDeterminant()">Tải ví dụ này</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Theory -->
+        <div id="theory" class="tab-content">
+            <div class="section">
+                <h2>📚 Tóm tắt Lý Thuyết Ma Trận</h2>
+                
+                <div class="theory">
+                    <h3>1. Khái niệm Ma trận (trang 8)</h3>
+                    <p>Ma trận là một mảng chữ nhật các số được sắp xếp theo hàng và cột.</p>
+                    <p>Ký hiệu: A = [a<sub>ij</sub>]<sub>m×n</sub> với m là số hàng, n là số cột.</p>
+                </div>
+
+                <div class="theory">
+                    <h3>2. Ma trận đặc biệt (trang 8)</h3>
+                    <p><strong>Ma trận vuông:</strong> Số hàng bằng số cột.</p>
+                    <p><strong>Ma trận đơn vị (I):</strong> Ma trận vuông có đường chéo chính bằng 1, các phần tử còn lại bằng 0.</p>
+                    <p><strong>Ma trận không:</strong> Tất cả các phần tử đều bằng 0.</p>
+                    <p><strong>Ma trận chéo:</strong> Các phần tử ngoài đường chéo chính đều bằng 0.</p>
+                </div>
+
+                <div class="theory">
+                    <h3>3. Các phép toán trên ma trận (trang 9-10)</h3>
+                    <p><strong>Cộng ma trận:</strong> A + B với C<sub>ij</sub> = A<sub>ij</sub> + B<sub>ij</sub></p>
+                    <p><strong>Nhân với số:</strong> C = kA với C<sub>ij</sub> = k · A<sub>ij</sub></p>
+                    <p><strong>Nhân hai ma trận:</strong> C<sub>ij</sub> = Σ A<sub>ik</sub>B<sub>kj</sub> (số cột A = số hàng B)</p>
+                    <p><strong>Chuyển vị:</strong> (A<sup>T</sup>)<sub>ij</sub> = A<sub>ji</sub></p>
+                </div>
+
+                <div class="theory">
+                    <h3>4. Tính chất (trang 10)</h3>
+                    <p><strong>Phân phối:</strong> A(B+C) = AB + AC</p>
+                    <p><strong>Kết hợp:</strong> A(BC) = (AB)C</p>
+                    <p><strong>Chuyển vị của tích:</strong> (AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup></p>
+                    <p><strong>Không giao hoán:</strong> AB ≠ BA (nói chung)</p>
+                </div>
+
+                <div class="theory">
+                    <h3>5. Ma trận nghịch đảo (trang 11)</h3>
+                    <p>A · A<sup>-1</sup> = A<sup>-1</sup> · A = I</p>
+                    <p><strong>Điều kiện:</strong> det(A) ≠ 0</p>
+                    <p><strong>Công thức 2x2:</strong> A = [[a,b],[c,d]] → A<sup>-1</sup> = 1/(ad-bc) × [[d,-b],[-c,a]]</p>
+                </div>
+
+                <div class="theory">
+                    <h3>6. Ứng dụng (trang 12)</h3>
+                    <p>Giải hệ phương trình tuyến tính: Ax = b → x = A<sup>-1</sup>b (nếu A khả nghịch)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+            }
+            tablinks = document.getElementsByClassName("tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).className += " active";
+            evt.currentTarget.className += " active";
+        }
+
+        // Hiển thị ma trận 2x2
+        function displayMatrix2x2() {
+            const a11 = document.getElementById('a11').value;
+            const a12 = document.getElementById('a12').value;
+            const a21 = document.getElementById('a21').value;
+            const a22 = document.getElementById('a22').value;
+            
+            const matrixDisplay = document.getElementById('matrixDisplay');
+            matrixDisplay.innerHTML = `<strong>Ma trận 2x2:</strong><br>
+            [${a11}, ${a12}]<br>
+            [${a21}, ${a22}]`;
+        }
+
+        // Hiển thị ma trận 3x3
+        function displayMatrix3x3() {
+            const b11 = document.getElementById('b11').value;
+            const b12 = document.getElementById('b12').value;
+            const b13 = document.getElementById('b13').value;
+            const b21 = document.getElementById('b21').value;
+            const b22 = document.getElementById('b22').value;
+            const b23 = document.getElementById('b23').value;
+            const b31 = document.getElementById('b31').value;
+            const b32 = document.getElementById('b32').value;
+            const b33 = document.getElementById('b33').value;
+            
+            const matrixDisplay = document.getElementById('matrixDisplay');
+            matrixDisplay.innerHTML = `<strong>Ma trận 3x3:</strong><br>
+            [${b11}, ${b12}, ${b13}]<br>
+            [${b21}, ${b22}, ${b23}]<br>
+            [${b31}, ${b32}, ${b33}]`;
+        }
+
+        // Cộng hai ma trận 2x2
+        function addMatrices() {
+            const a11 = parseFloat(document.getElementById('add_a11').value);
+            const a12 = parseFloat(document.getElementById('add_a12').value);
+            const a21 = parseFloat(document.getElementById('add_a21').value);
+            const a22 = parseFloat(document.getElementById('add_a22').value);
+            
+            const b11 = parseFloat(document.getElementById('add_b11').value);
+            const b12 = parseFloat(document.getElementById('add_b12').value);
+            const b21 = parseFloat(document.getElementById('add_b21').value);
+            const b22 = parseFloat(document.getElementById('add_b22').value);
+            
+            const c11 = a11 + b11;
+            const c12 = a12 + b12;
+            const c21 = a21 + b21;
+            const c22 = a22 + b22;
+            
+            document.getElementById('addResult').innerHTML = 
+            `<strong>Kết quả A + B:</strong><br>
+            [${c11}, ${c12}]<br>
+            [${c21}, ${c22}]`;
+        }
+
+        // Nhân ma trận với số
+        function scalarMultiply() {
+            const k = parseFloat(document.getElementById('scalar_k').value);
+            const a11 = parseFloat(document.getElementById('scalar_a11').value);
+            const a12 = parseFloat(document.getElementById('scalar_a12').value);
+            const a21 = parseFloat(document.getElementById('scalar_a21').value);
+            const a22 = parseFloat(document.getElementById('scalar_a22').value);
+            
+            const c11 = k * a11;
+            const c12 = k * a12;
+            const c21 = k * a21;
+            const c22 = k * a22;
+            
+            document.getElementById('scalarResult').innerHTML = 
+            `<strong>Kết quả k × A:</strong><br>
+            [${c11}, ${c12}]<br>
+            [${c21}, ${c22}]`;
+        }
+
+        // Nhân hai ma trận 2x2
+        function multiplyMatrices() {
+            const a11 = parseFloat(document.getElementById('mult_a11').value);
+            const a12 = parseFloat(document.getElementById('mult_a12').value);
+            const a21 = parseFloat(document.getElementById('mult_a21').value);
+            const a22 = parseFloat(document.getElementById('mult_a22').value);
+            
+            const b11 = parseFloat(document.getElementById('mult_b11').value);
+            const b12 = parseFloat(document.getElementById('mult_b12').value);
+            const b21 = parseFloat(document.getElementById('mult_b21').value);
+            const b22 = parseFloat(document.getElementById('mult_b22').value);
+            
+            const c11 = a11 * b11 + a12 * b21;
+            const c12 = a11 * b12 + a12 * b22;
+            const c21 = a21 * b11 + a22 * b21;
+            const c22 = a21 * b12 + a22 * b22;
+            
+            document.getElementById('multResult').innerHTML = 
+            `<strong>Kết quả A × B:</strong><br>
+            [${c11}, ${c12}]<br>
+            [${c21}, ${c22}]`;
+        }
+
+        // Tìm ma trận nghịch đảo 2x2
+        function findInverse() {
+            const a = parseFloat(document.getElementById('inv_a11').value);
+            const b = parseFloat(document.getElementById('inv_a12').value);
+            const c = parseFloat(document.getElementById('inv_a21').value);
+            const d = parseFloat(document.getElementById('inv_a22').value);
+            
+            const det = a * d - b * c;
+            
+            if (det === 0) {
+                document.getElementById('inverseResult').innerHTML = 
+                `<strong>Ma trận không khả nghịch!</strong><br>
+                Định thức = 0`;
+                return;
+            }
+            
+            const inv_a11 = d / det;
+            const inv_a12 = -b / det;
+            const inv_a21 = -c / det;
+            const inv_a22 = a / det;
+            
+            document.getElementById('inverseResult').innerHTML = 
+            `<strong>Ma trận nghịch đảo A⁻¹:</strong><br>
+            Định thức = ${det}<br>
+            [${inv_a11.toFixed(4)}, ${inv_a12.toFixed(4)}]<br>
+            [${inv_a21.toFixed(4)}, ${inv_a22.toFixed(4)}]`;
+        }
+
+        // Tính định thức 2x2
+        function calculateDeterminant2x2() {
+            const a11 = parseFloat(document.getElementById('det2_a11').value);
+            const a12 = parseFloat(document.getElementById('det2_a12').value);
+            const a21 = parseFloat(document.getElementById('det2_a21').value);
+            const a22 = parseFloat(document.getElementById('det2_a22').value);
+            
+            const det = a11 * a22 - a12 * a21;
+            
+            document.getElementById('det2Result').innerHTML = 
+            `<strong>Định thức của ma trận:</strong><br>
+            det = (${a11})×(${a22}) - (${a12})×(${a21}) = ${det}`;
+        }
+
+        // Tính định thức 3x3
+        function calculateDeterminant3x3() {
+            const a11 = parseFloat(document.getElementById('det3_a11').value);
+            const a12 = parseFloat(document.getElementById('det3_a12').value);
+            const a13 = parseFloat(document.getElementById('det3_a13').value);
+            const a21 = parseFloat(document.getElementById('det3_a21').value);
+            const a22 = parseFloat(document.getElementById('det3_a22').value);
+            const a23 = parseFloat(document.getElementById('det3_a23').value);
+            const a31 = parseFloat(document.getElementById('det3_a31').value);
+            const a32 = parseFloat(document.getElementById('det3_a32').value);
+            const a33 = parseFloat(document.getElementById('det3_a33').value);
+            
+            // Công thức định thức 3x3
+            const det = a11*(a22*a33 - a23*a32) - a12*(a21*a33 - a23*a31) + a13*(a21*a32 - a22*a31);
+            
+            document.getElementById('det3Result').innerHTML = 
+            `<strong>Định thức của ma trận 3x3:</strong><br>
+            det = ${det}`;
+        }
+
+        // Tải ví dụ ma trận nghịch đảo
+        function loadExampleInverse() {
+            document.getElementById('inv_a11').value = 2;
+            document.getElementById('inv_a12').value = 1;
+            document.getElementById('inv_a21').value = 1;
+            document.getElementById('inv_a22').value = 1;
+            findInverse();
+        }
+
+        // Tải ví dụ định thức
+        function loadExampleDeterminant() {
+            document.getElementById('det2_a11').value = 3;
+            document.getElementById('det2_a12').value = 2;
+            document.getElementById('det2_a21').value = 1;
+            document.getElementById('det2_a22').value = 4;
+            calculateDeterminant2x2();
+        }
+
+        // Hiển thị ma trận ban đầu khi tải trang
+        window.onload = function() {
+            displayMatrix2x2();
+        };
+    </script>
+</body>
+</html>
